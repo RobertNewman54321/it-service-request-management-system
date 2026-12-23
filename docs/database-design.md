@@ -18,7 +18,7 @@ erDiagram
     TICKETS {
         INTEGER id PK
         TEXT title
-        TEXT request_name
+        TEXT requester_name
         TEXT school
         TEXT room_number
         TEXT description
@@ -29,7 +29,7 @@ erDiagram
     }
 
     PROGRESS_NOTES {
-        INTEGER id PK
+        INTEGER id FK
         INTEGER ticket_id
         TEXT note
         TEXT created_at
