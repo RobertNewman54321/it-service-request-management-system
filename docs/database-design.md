@@ -29,8 +29,8 @@ erDiagram
     }
 
     PROGRESS_NOTES {
-        INTEGER id FK
-        INTEGER ticket_id
+        INTEGER id PK
+        INTEGER ticket_id FK
         TEXT note
         TEXT created_at
     }
