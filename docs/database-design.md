@@ -107,7 +107,7 @@ The status column shall only accept the following values:
 
 SQLite was selected because of its lightweight architecture, minimal configuration requirements, and suitability for a small-scale businesss application prototype.
 
-### Datanase Normalization
+### Database Normalization
 
 Progress notes are stored in a separate table to prevent unnecessary duplication of ticket information and support multiple troubleshooting updates per ticket.
 

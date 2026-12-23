@@ -1,4 +1,4 @@
-# User Stories and Acceptance 
+# User Stories and Acceptance Criteria
 
 ## US-01 - Create a Support Ticket
 
@@ -77,7 +77,7 @@ I want to edit edit existing support tickets, so that I can maintain accurate in
 
 ## US-04 - Assign Ticket Priority
 
-**Related Requirments:** FR-04, FR-09
+**Related Requirements:** FR-04, FR-09
 
 ### User Story
 

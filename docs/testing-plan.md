@@ -38,7 +38,7 @@ Flask routes and database operations will be tested together using the Flask tes
 
 Application pages will be manually reviewed for usuability, navigation, layout, and browser compatibility.
 
-### 4.4 Regression Testings
+### 4.4 Regression Testing
 
 Automated tests will be executed on pull requests using GitHub Actions
 
@@ -85,7 +85,7 @@ The pytest framework will be used to execute tests.
 
 Github Actions will automatically run the test suite when pull requests are opened or updated.
 
-## Defect Management
+## 8. Defect Management
 
 Defects will be documented using GitHub Issues.
 

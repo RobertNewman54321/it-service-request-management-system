@@ -23,6 +23,18 @@ The system shall allow users to view a list of all support tickets and access in
 
 The system shall allow IT technicians to modify existing ticket information and automatically update the last modified timestamp.
 
+### FR-04 - Assign Priority
+
+The system shall allow IT technicians to assign and
+modify the priority of support tickets.
+
+The following priority levels shall be supported:
+
+- Low
+- Medium
+- High
+- Critical
+
 ### FR-05 - Update Status
 
 The system shall support the following ticket statuses.
