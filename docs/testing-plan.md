@@ -17,7 +17,7 @@ meets its function and non-functional requirments.
 
 | Component | Technology |
 | --- | --- |
-| Programming Language | Python 3.12 |
+| Programming Language | Python 3.14 |
 | Web Framework | Flask |
 | Database | SQLite |
 | Testing Framework | pytest |
