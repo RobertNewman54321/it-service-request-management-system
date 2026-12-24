@@ -126,4 +126,4 @@ The dashboard shall load within two seconds under normal local development condi
 '
 ### NFR-08 - Compatibility
 - The application shall support current versions of Google Chrome, Microsoft Edge, and Mozilla Firefox.
-- The application shall support Python 3.12.
+- The application shall support Python 3.14.
