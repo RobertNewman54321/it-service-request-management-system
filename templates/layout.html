@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- Allow each page to define its own browser tab title. -->
+        <title>{% block title %} {% endblock %} | IT Service Desk</title>
+    </head>
+    <body>
+
+        <!-- Shared application header -->
+         <header>
+            <h1>Pinewood Parish School District</h1>
+            <p>IT Service Desk</p>
+
+            <nav>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            </nav>
+         </header>
+
+         <main>
+            <!-- Display notification messages across all pages. -->
+             {% for message in get_flashed_messages() %}
+                <p role="status">{{ message }}</p>
+            {% endfor %}
+
+            <!-- Individual page content will be inserted here. -->
+             {% block content %}
+             {% endblock %}
+         </main>
+
+         <!-- Shared application footer. -->
+
+         <footer>
+            <p>Pinewood Parish School District &copy; 2026</p>
+         </footer>
+
+    </body>
+</html>

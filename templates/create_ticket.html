@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block title %}Create Ticket{% endblock %}
+
+{% block content %}
+
+    <h2>Create Support Ticket</h2>
+
+    <!-- Display server-side validation errors. -->
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <!-- Submit ticket information to the current route. -->
+     <form method="POST">
+
+        <div>
+            <label for="title">Ticket Title</label>
+            <input type="text" id="title" name="title" value="{{ request.form.get('title', '') }}" 
+            required>
+        </div>
+
+        <div>
+            <label for="requester_name">Requester Name</label>
+            <input type="text" id="requester_name" name="requester_name" value="{{ request.form.get('requester_name', '') }}" 
+            required>
+        </div>
+
+        <div>
+            <label for="school">School</label>
+            <input type="text" id="school" name="school" value="{{ request.form.get('school', '') }}"
+            required>
+        </div>
+
+        <div>
+            <label for="room_number">Room Number</label>
+            <input type="text" id="room_number" name="room_number" value="{{ request.form.get('room_number', '') }}"
+            required>
+        </div>
+
+        <!-- Generate priority options using values supplied by Flask. -->
+         <div>
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority"
+            required>
+
+                <option value="">Select Priority</option>
+                
+                {% for priority in priorities %}
+                    <option value="{{ priority }}"
+                        {% if request.form.get('priority') == priority %}
+                            selected
+                        {% endif %}>
+                        {{ priority }}
+                    </option>
+                {% endfor %}
+            </select>
+         </div>
+
+         <div>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="6" cols="50"
+            required> {{ request.form.get('description', '') }}</textarea>
+         </div>
+
+         <button type="submit">Create Ticket</button>
+         <a href="{{ url_for('dashboard') }}">Cancel</a>
+
+     </form>
+
+{% endblock %}

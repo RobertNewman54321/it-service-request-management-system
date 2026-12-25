@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+    <!-- Display the main ticket dashboard. -->
+    <h2>Dashboard</h2>
+
+    <!-- Navigate to the ticket creation form. -->
+     <a href="{{ url_for('create_ticket') }}">+ Create Ticket</a>
+
+    <section>
+        <h3>Support Tickets</h3>
+
+        <!-- Display the table only when tickets exist. -->
+         {% if tickets %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Generate one table row per ticket. -->
+                     {% for ticket in tickets %}
+                        <tr>
+                            <td>{{ ticket["id"] }}</td>
+                            <td>{{ ticket["title"] }}</td>
+                            <td>{{ ticket["priority"] }}</td>
+                            <td>{{ ticket["status"] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            <!-- Display an empty state when no tickets exist. -->
+            <p>No support tickets have been created yet.</p>
+
+        {% endif %}
+    </section>
+
+{% endblock %}

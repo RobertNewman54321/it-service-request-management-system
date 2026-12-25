@@ -1,0 +1,19 @@
+# Python virtual environment
+.venv/
+
+# Python bytecode and cache files
+__pycache__/
+*.py[cod]
+
+# Local Flask instance and SQLite database
+instance/
+
+# Environment variables and local secrets
+.env
+
+# Automated testing cache
+.pytest_cache/
+
+# Test coverage reports
+.coverage
+htmlcov/
