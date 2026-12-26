@@ -98,3 +98,55 @@ def get_all_tickets():
     ).fetchall()
 
     return tickets
+
+def get_ticket_by_id(ticket_id):
+    """ Retrieve an individual support ticket using its unique ID."""
+
+    db = get_db()
+
+    # Use a parameterized query to retrieve the requested ticket.
+    ticket = db.execute(
+        """
+        SELECT id, title, requester_name, school, room_number, 
+            description, priority, status, created_at, updated_at
+        FROM tickets
+        WHERE id = ?
+        """,
+        (ticket_id, )
+    ).fetchone()
+
+    return ticket
+
+def update_ticket(ticket_id, title, requester_name, school,
+                   room_number, priority, status, description):
+
+    """ Update an existing support ticket and its modification timestamp. """
+
+    db = get_db()
+
+    # Commit the update or roll back the transaction if it fails.
+    with db:
+        db.execute(
+            """
+            UPDATE tickets
+            SET title = ?,
+                requester_name = ?,
+                school = ?,
+                room_number = ?,
+                priority = ?,
+                status = ?,
+                description = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?    
+            """,
+            (
+                title, 
+                requester_name,
+                school,
+                room_number,
+                priority,
+                status,
+                description,
+                ticket_id
+            )
+        )

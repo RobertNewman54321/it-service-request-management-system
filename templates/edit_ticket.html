@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Ticket #{{ ticket["id"] }}{% endblock %}
+
+{% block content %}
+
+    <h2>Edit Ticket #{{ ticket["id"] }}</h2>
+
+    <!-- Display server-side validation errors. -->
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <!-- Submit changes to the current ticket editing route. -->
+    <form method="POST">
+
+        <!-- Populate the existing ticket title. -->
+        <div>
+        <label for="title">Ticket Title</label>
+        <input type="text" id="title" name="title"
+            value="{{ values['title'] }}" required>
+        </div>
+
+        <!-- Requester information. -->
+        <div>
+        <label for="requester_name">Requester Name</label>
+        <input type="text" id="requester_name" name="requester_name"
+            value="{{ values['requester_name'] }}" required>
+        </div>
+
+        <!-- School location. -->
+        <div>
+            <label for="school">School</label>
+            <input type="text" id="school" name="school"
+                value="{{ values['school'] }}" required>
+        </div>
+
+        <!-- Room number supports alphanumeric locations. -->
+        <div>
+            <label for="room_number">Room Number</label>
+            <input type="text" id="room_number" name="room_number"
+                value="{{ values['room_number'] }}" required>
+        </div>
+
+        <!-- Automatically select the ticket's current priority. -->
+        <div>
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority" required>
+
+            {% for priority in priorities %}
+                <option value="{{ priority }}"
+                    {% if values['priority'] == priority %}
+                        selected
+                    {% endif %}>
+                    {{ priority }}
+                </option>
+            {% endfor%}
+
+        </select>
+        </div>
+
+        <!-- Automatically select the ticket's current status. -->
+        <div>
+        <label for="status">Status</label>
+        <select id="status" name="status" required>
+
+                {% for status in statuses %}
+                    <option value="{{ status }}"
+                        {% if values['status'] == status %}
+                            selected
+                        {% endif %}>
+                        {{ status }}
+                    </option>
+                {% endfor %}
+
+        </select>
+        </div>
+
+        <!-- Populate the existing issue description. -->
+        <div>
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                        rows="6" cols="50" required>{{ values['description'] }}</textarea>
+        </div>
+
+        <!-- Save changes or return without modifying the ticket. -->
+        <button type="submit">Save Changes</button>
+
+        <a href="{{ url_for('ticket_details', ticket_id=ticket['id']) }}">Cancel</a>
+
+    </form>
+
+{% endblock %}
