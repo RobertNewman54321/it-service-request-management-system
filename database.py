@@ -83,19 +83,28 @@ def insert_ticket(title, requester_name, school, room_number, priority, descript
             )
         )
 
-def get_all_tickets():
+def get_all_tickets(status=None):
     """ Retrieve all support tickets, displaying the newest first. """
 
     db = get_db()
 
-    # Retrieve only the columns required by the dashboard.
-    tickets = db.execute(
-        """
+    # Select only the columns required by the dashboard.
+    query = """
         SELECT id, title, priority, status
         FROM tickets
-        ORDER BY created_at DESC, id DESC
-        """
-    ).fetchall()
+    """
+
+    parameters = ()
+
+    # Restrict results when a status filter is supplied.
+    if status is not None:
+        query += " WHERE status = ?"
+        parameters = (status,)
+
+    # Display the newest tickets first.
+    query += " ORDER BY created_at DESC, id DESC"
+
+    tickets = db.execute(query, parameters).fetchall()
 
     return tickets
 
@@ -199,7 +208,7 @@ def get_ticket_statistics():
             COUNT(CASE WHEN status = 'Open' THEN 1 END) AS open_count,
             COUNT(CASE WHEN status = 'In Progress' THEN 1 END) AS in_progress_count,
             COUNT(CASE WHEN status = 'Resolved' THEN 1 END) AS resolved_count,
-            COUNT(CASE WHEN status = 'Closed' THEN 1 END) AS close_count
+            COUNT(CASE WHEN status = 'Closed' THEN 1 END) AS closed_count
         FROM tickets
         """
     ).fetchone()

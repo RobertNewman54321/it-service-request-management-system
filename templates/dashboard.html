@@ -40,10 +40,30 @@
                 <dd>{{ statistics["closed_count"] }}</dd>
             </div>
         </dl>
-    </section>
+    </section>  
 
     <section>
         <h3>Support Tickets</h3>
+
+        <!-- Filter dahsboard tickets without modifying database records. -->
+        <form method="GET" action="{{ url_for('dashboard') }}" class="ticket-filter">
+            <label for="status">Filter by Status</label>
+
+            <select id="status" name="status">
+                <option value="">All Statuses</option>
+
+                {% for status in statuses %}
+                    <option value="{{ status }}"
+                        {% if selected_status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Apply</button>
+
+            <a href="{{ url_for('dashboard') }}">Reset</a>
+        </form>
 
         <!-- Display the table only when tickets exist. -->
          {% if tickets %}
@@ -77,8 +97,12 @@
             </table>
 
         {% else %}
-            <!-- Display an empty state when no tickets exist. -->
-            <p>No support tickets have been created yet.</p>
+            <!-- Distinguish an empty database from an unmatched filter.  -->
+            {% if selected_status and statistics["total"] > 0 %}
+                <p>No tickets match the selected status.</p>
+            {% else %}
+                <p>No support tickets have been created yet.</p>
+            {% endif %}
 
         {% endif %}
     </section>

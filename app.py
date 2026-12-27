@@ -41,17 +41,26 @@ database.init_app(app)
 def dashboard():
     """Display the IT service request dashboard"""
 
+    # Retrieve the selected status from the URL query parameters.
+    selected_status = request.args.get("status", "").strip()
+
+    # Ignore unsupported status values and display all tickets.
+    if selected_status not in STATUSES:
+        selected_status = None
+
     # Retrieve summary statistics for all support tickets.
     statistics = database.get_ticket_statistics()
 
     # Retrieve ticket records from the database.
-    tickets = database.get_all_tickets()
+    tickets = database.get_all_tickets(status=selected_status)
 
     # Pass the records to the dashboard template.
     return render_template(
         "dashboard.html",
         statistics=statistics, 
         tickets=tickets,
+        statuses=STATUSES,
+        selected_status=selected_status,
     )
 
 @app.route("/tickets/new", methods=["GET", "POST"])
