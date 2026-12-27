@@ -14,9 +14,12 @@
             <h1>Pinewood Parish School District</h1>
             <p>IT Service Desk</p>
 
-            <nav>
-                <a href="{{ url_for('dashboard') }}">Dashboard</a>
-            </nav>
+            <!-- Provide dashboard navigation when viewing other pages. -->
+            {% if request.endpoint != "dashboard" %}
+                <nav>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                </nav>
+            {% endif %}
          </header>
 
          <main>
