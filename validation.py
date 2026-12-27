@@ -42,3 +42,12 @@ def validate_ticket(ticket_data):
         return "Please select a valid status."
 
     return None
+
+def validate_progress_note(note):
+    """ Return a validation error if a progress not is empty. """
+
+    # Prevent empty or whitespace-only troubleshooting entries.
+    if not note.strip():
+        return "Progress note cannot be empty."
+
+    return None

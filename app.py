@@ -15,6 +15,7 @@ from validation import (
     PRIORITIES,
     STATUSES,
     get_ticket_form_data,
+    validate_progress_note,
     validate_ticket,
 )
 
@@ -83,8 +84,16 @@ def ticket_details(ticket_id):
     if ticket is None:
         abort(404)
 
+    # Retrieve all progress notes associated with this ticket.
+    notes = database.get_progress_notes(ticket_id)
+
     # Pass the ticket information to the details template.
-    return render_template("ticket_details.html", ticket=ticket)
+    return render_template(
+        "ticket_details.html", 
+        ticket=ticket,
+        notes=notes,
+        error=None,
+    )
 
 
 @app.route("/tickets/<int:ticket_id>/edit", methods=["GET", "POST"])
@@ -128,3 +137,36 @@ def edit_ticket(ticket_id):
         statuses=STATUSES,
         error=error,
     )
+
+
+@app.route("/tickets/<int:ticket_id>/notes", methods=["POST"])
+def add_progress_note(ticket_id):
+    """ Validate and save a progress note for an existing ticket. """
+
+    # Confirm the ticket exists before accepting a progress note.
+    ticket = database.get_ticket_by_id(ticket_id)
+
+    if ticket is None:
+        abort(404)
+
+    # Extract and clean the submitted troubleshooting information.
+    note = request.form.get("note", "").strip()
+    error = validate_progress_note(note)
+
+    if error is not None:
+        # Preserve the existing troubleshooting history after an error.
+        notes = database.get_progress_notes(ticket_id)
+
+        return render_template(
+            "ticket_details.html",
+            ticket=ticket,
+            notes=notes,
+            error=error,
+        )
+
+    # Append the validated note to the ticket's history.
+    database.insert_progress_note(ticket_id, note)
+
+    flash("Progress note added successfully.")
+
+    return redirect(url_for("ticket_details", ticket_id=ticket_id))

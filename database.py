@@ -150,3 +150,38 @@ def update_ticket(ticket_id, title, requester_name, school,
                 ticket_id
             )
         )
+
+
+def insert_progress_note(ticket_id, note):
+    """ Saving a troubleshooting not for an existing support ticket. """
+
+    db = get_db()
+
+    # Append a new note without modifying previous troubleshooting history.
+    with db:
+        db.execute(
+            """
+            INSERT INTO progress_notes (ticket_id, note)
+            VALUES (?, ?)
+            """,
+            (ticket_id, note),
+        )
+
+
+def get_progress_notes(ticket_id):
+    """ Retrieve a ticket's progress notes in chronological order. """
+
+    db = get_db()
+
+    # Use the note ID to resolve identical timestamps consistently.
+    notes = db.execute(
+        """
+        SELECT id, ticket_id, note, created_at
+        FROM progress_notes
+        WHERE ticket_id = ?
+        ORDER BY created_at ASC, id ASC
+        """,
+        (ticket_id,),
+    ).fetchall()
+
+    return notes

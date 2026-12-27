@@ -49,4 +49,55 @@
       <p>{{ ticket["description"] }}</p>
   </section>
 
+  <!-- Display the ticket's chronological troubleshooting history. -->
+  <section>
+    <h3>Progress Notes</h3>
+
+    {% for note in notes %}
+      <article>
+        <p>
+          <strong>{{ note["created_at"] }} UTC</strong>
+        </p>
+
+        <p>{{ note["note"] }}</p>
+      </article>
+    {% else %}
+      <p>No progress notes have been added yet.</p>
+    {% endfor %}
+  </section>
+
+  <!-- Allow technicians to document additional troubleshooting activity. -->
+  <section>
+    <h3>Add Progress Note</h3>
+
+    <form method="POST"
+          action="{{ url_for('add_progress_note', ticket_id=ticket['id']) }}">
+
+      {% if error %}
+        <p id="note-error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      <div>
+        <label for="note">Progress Note (required)</label>
+
+        <textarea
+          id="note"
+          name="note"
+          rows="5"
+          cols="50"
+          required
+          {% if error %}
+            aria-invalid="true"
+            aria-describedby="note-error"
+          {% endif %}
+        >{{ request.form.get("note", "") }}</textarea>
+      </div>
+
+      <button type="submit">Add Note</button>
+      
+    </form>
+  </section>
+  
+  
+
 {% endblock %}
