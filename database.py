@@ -153,7 +153,7 @@ def update_ticket(ticket_id, title, requester_name, school,
 
 
 def insert_progress_note(ticket_id, note):
-    """ Saving a troubleshooting not for an existing support ticket. """
+    """ Saving a troubleshooting note for an existing support ticket. """
 
     db = get_db()
 
@@ -185,3 +185,23 @@ def get_progress_notes(ticket_id):
     ).fetchall()
 
     return notes
+
+def get_ticket_statistics():
+    """ Retrieve total ticket counts and counts by status. """
+
+    db = get_db()
+
+    # Calculate all dashboard statistics in a single query.
+    statistics = db.execute(
+        """
+        SELECT
+            COUNT(*) AS total,
+            COUNT(CASE WHEN status = 'Open' THEN 1 END) AS open_count,
+            COUNT(CASE WHEN status = 'In Progress' THEN 1 END) AS in_progress_count,
+            COUNT(CASE WHEN status = 'Resolved' THEN 1 END) AS resolved_count,
+            COUNT(CASE WHEN status = 'Closed' THEN 1 END) AS close_count
+        FROM tickets
+        """
+    ).fetchone()
+
+    return statistics

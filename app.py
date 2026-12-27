@@ -41,11 +41,18 @@ database.init_app(app)
 def dashboard():
     """Display the IT service request dashboard"""
 
+    # Retrieve summary statistics for all support tickets.
+    statistics = database.get_ticket_statistics()
+
     # Retrieve ticket records from the database.
     tickets = database.get_all_tickets()
 
     # Pass the records to the dashboard template.
-    return render_template("dashboard.html", tickets=tickets)
+    return render_template(
+        "dashboard.html",
+        statistics=statistics, 
+        tickets=tickets,
+    )
 
 @app.route("/tickets/new", methods=["GET", "POST"])
 def create_ticket():

@@ -8,7 +8,39 @@
     <h2>Dashboard</h2>
 
     <!-- Navigate to the ticket creation form. -->
-     <a href="{{ url_for('create_ticket') }}">+ Create Ticket</a>
+    <a href="{{ url_for('create_ticket') }}">+ Create Ticket</a>
+    
+    <!-- Display summary statistics for all support tickets. -->
+    <section class="ticket-summary">
+        <h3>Ticket Summary</h3>
+
+        <dl class="summary-grid">
+            <div class="summary-card">
+                <dt>Total Tickets</dt>
+                <dd>{{ statistics["total"] }}</dd>
+            </div>
+
+            <div class="summary-card">
+                <dt>Open</dt>
+                <dd>{{ statistics["open_count"] }}</dd>
+            </div>
+
+            <div class="summary-card">
+                <dt>In Progress</dt>
+                <dd>{{ statistics["in_progress_count"] }}</dd>
+            </div>
+
+            <div class="summary-card">
+                <dt>Resolved</dt>
+                <dd>{{ statistics["resolved_count"] }}</dd>
+            </div>
+
+            <div class="summary-card">
+                <dt>Closed</dt>
+                <dd>{{ statistics["closed_count"] }}</dd>
+            </div>
+        </dl>
+    </section>
 
     <section>
         <h3>Support Tickets</h3>
