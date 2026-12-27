@@ -1,21 +1,28 @@
 import os
 import secrets
 
-from flask import Flask, abort, flash, redirect, render_template, request, url_for
-
+from flask import(
+     Flask, 
+     abort, 
+     flash, 
+     redirect, 
+     render_template, 
+     request, 
+     url_for,
+)
 import database
+from validation import (
+    PRIORITIES,
+    STATUSES,
+    get_ticket_form_data,
+    validate_ticket,
+)
 
 # Create the Flask application.
 app = Flask(__name__)
 
 # Use a configured secret key or generate one for local development.
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
-
-# Define the priority values accepted by the application.
-PRIORITIES = ("Low", "Medium", "High", "Critical")
-
-# Define the permitted ticket lifecycle statuses.
-STATUSES = ("Open", "In Progress", "Resolved", "Closed")
 
 # Store the SQLite database inside the Flask's instance directory.
 app.config["DATABASE"] = os.path.join(
@@ -47,42 +54,22 @@ def create_ticket():
 
     # Process submitted ticket information.
     if request.method == "POST":
+        # Extract and validate the submitted ticket information.
+        ticket_data = get_ticket_form_data(request.form)
+        error = validate_ticket(ticket_data)
 
-        # Remove leading and trailing whitespace from user input.
-        title = request.form.get("title", "").strip()
-        requester_name = request.form.get("requester_name", "").strip()
-        school = request.form.get("school", "").strip()
-        room_number = request.form.get("room_number", "").strip()
-        priority = request.form.get("priority", "").strip()
-        description = request.form.get("description", "").strip()
-
-        # Ensure all required fields contain meaningful input.
-        if not all([title, requester_name, school, room_number, priority, description]):
-            error = "All fields are required."
-
-        # Reject priority values outside the approved list.
-        elif priority not in PRIORITIES:
-            error = "Please select a valid priority."
-
-        else:
+        if error is None:
             # Save the validated ticket to SQLite.
-            database.insert_ticket(
-                title, 
-                requester_name,
-                school,
-                room_number,
-                priority,
-                description
-            )
+            database.insert_ticket(**ticket_data)
 
-            # Confirm successful creation and return to the dashboard.
             flash("Support ticket created successfully.")
             return redirect(url_for("dashboard"))
+
     # Display the form or redisplay it after validation fails.
     return render_template(
         "create_ticket.html",
         error=error,
-        priorities=PRIORITIES
+        priorities=PRIORITIES,
     )
 
 
@@ -115,44 +102,16 @@ def edit_ticket(ticket_id):
 
     # Process changes submitted through the editing form.
     if request.method == "POST":
+        # Include the status field when processing an existing ticket.
+        ticket_data = get_ticket_form_data(request.form, editing=True)
+        error = validate_ticket(ticket_data)
 
-        # Remove leading and trailing whitespace from user input.
-        title = request.form.get("title", "").strip()
-        requester_name = request.form.get("requester_name").strip()
-        school = request.form.get("school", "").strip()
-        room_number = request.form.get("room_number", "").strip()
-        priority = request.form.get("priority", "").strip()
-        status = request.form.get("status", "").strip()
-        description = request.form.get("description", "").strip()
-
-        # Ensure all required fields contain meaningful input.
-        if not all ([title, requester_name, school, room_number, 
-                     priority, status, description]):
-            error = "All fields are required."
-
-        # Validate priority against approved values.
-        elif priority not in PRIORITIES:
-            error = "Please select a valid priority."
-
-        elif status not in STATUSES:
-            error = "Please select a valid status."
-
-        else:
-            # Save the validated chnages to SQLite.
-            database.update_ticket(
-                ticket_id,
-                title,
-                requester_name,
-                school,
-                room_number,
-                priority,
-                status,
-                description
-            )
+        if error is None:
+            # Save the validated changes to SQLite.
+            database.update_ticket(ticket_id, **ticket_data)
 
             # Confirm the update and return to the ticket details.
             flash("Support ticket updated successfully.")
-
             return redirect(
                 url_for("ticket_details", ticket_id=ticket_id)
             )
@@ -167,5 +126,5 @@ def edit_ticket(ticket_id):
         values=values,
         priorities=PRIORITIES,
         statuses=STATUSES,
-        error=error
+        error=error,
     )
