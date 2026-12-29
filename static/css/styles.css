@@ -1,0 +1,769 @@
+/* ==========================================================================
+   1. Design Variables
+   ========================================================================== */
+
+:root{
+    /* Application branding */
+    --color-primary: #234e78;
+    --color-primary-dark: #193b5c;
+    --color-accent: #c62828;
+
+    /* Interactive elements */
+    --color-button: #2864a0;
+    --color-button-hover: #1e4e7a;
+    --color-link: #1d5d9b;
+    --color-focus: #2563eb;
+
+    /* Application surfaces */
+    --color-background: #f3f5f8;
+    --color-surface: #ffffff;
+    --color-border: #d5dde5;
+    --color-table-header: #e8edf3;
+
+    /* Typography */
+    --color-text: #1e293b;
+    --color-text-secondary: #475569;
+    --color-text-inverse: #ffffff;
+
+    /* Feedback messages */
+    --color-success: #166534;
+    --color-success-background: #dcfce7;
+    --color-error: #991b1b;
+    --color-error-background: #fee2e2;
+
+    /* Ticket status indicators */
+    --color-open: #1e40af;
+    --color-open-background: #dbeafe;
+    
+    --color-progress: #92400e;
+    --color-progress-background: #fef3c7;
+
+    --color-resolved: #166534;
+    --color-resolved-background: #dcfce7;
+
+    --color-closed: #475569;
+    --color-closed-background: #e2e8f0;
+
+    /* Font family */
+    --font-family: "Segoe UI", Arial, sans-serif;
+
+    /* Font sizes */
+    --font-size-xs: 0.8125rem;
+    --font-sixe-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.75rem;
+    --font-size-4xl: 2rem;
+
+    /* Consistent spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    /* Component appearance */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+    /* Layout */
+    --container-width: 75rem;
+
+    /* Ticket priority indicators */
+    --color-priority-low: #475569;
+    --color-priority-low-background: #e2e8f0;
+
+    --color-priority-medium: #1e40af;
+    --color-priority-medium-background: #dbeafe;
+
+    --color-priority-high: #9a3412;
+    --color-priority-high-background: #ffedd5;
+
+    --color-priority-critical: #991b1b;
+    --color-priority-critical-background: #fee2e2;
+}
+
+/* ==========================================================================
+   2. Global Styles
+   ========================================================================== */
+
+/* Include padding and borders in element dimensions. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/*Establish consistent application typography and page colors. */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100 vh;
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+}
+
+/* Establish a consistent heading hierarchy. */
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: var(--font-size-2xl);
+}
+
+h2 {
+    font-size: var(--font-size-3xl);
+}
+
+h3 {
+    font-size: var(--font-size-xl);
+}
+
+h4 {
+    font-size: var(--font-size-lg);
+}
+
+/* Normalize paragraph and description list spacing. */
+p,
+dl,
+dd {
+    margin: 0;
+}
+
+/* Apply application typography to form controls. */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Establish consistent link colors and interaction feedback. */
+a {
+    color: var(--color-link);
+    text-underline-offset: 0.15rem;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* Provide a visible focus indicator for keyboard navigation. */
+:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   3. Application Layout
+   ========================================================================== */
+
+/* Center application content and maintain consistent horizontal spacing. */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+}
+
+/* Allow the main content to occupy remaining vertical space. */
+.main-content {
+    flex: 1;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-12);
+}
+
+/* Separate individual content sections. */
+.main-content > section {
+    margin-top: var(--space-6);
+}
+
+/* Provide consistent spacing below section headings. */
+.main-content h3 {
+    margin-bottom: var(--space-4);
+}
+
+/* ==========================================================================
+   4. Header and Navigation
+   ========================================================================== */
+
+/* Display district branding across the full browser width. */
+.site-header {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-bottom: 5px solid var(--color-accent);
+}
+
+/* Position district branding and service name on opposite sides. */
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:var(--space-6);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+}
+
+/* Keep the district emblem aligned with the district name. */
+.district-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.district-logo {
+    width: 2.5rem;
+    height: 3rem;
+    flex-shrink: 0;
+}
+
+.district-brand h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    letter-spacing: -0.025rem;
+}
+
+.service-name {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Provide a consistent return path from individual ticket pages. */
+.page-navigation {
+    margin-bottom: var(--space-6);
+}
+
+.page-navigation a {
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.page-navigation a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   5. Application Footer
+   ========================================================================== */
+
+/* Keep copyright information visually secondary to application content. */
+.site-footer {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+    color: var(--color-text-secondary);
+    font-size: var(--font-sixe-sm);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ==========================================================================
+   6. Page Headings and Buttons
+   ========================================================================== */
+
+/* Align page headings with their primary actions */
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+/* Estaslish resuable button styling for links and form controls. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+/* Emphasize the primary action available on a page. */
+.btn-primary {
+    background-color: var(--color-button);
+    color: var(--color-text-inverse);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-button-hover);
+    color: var(--color-text-inverse);
+}
+
+.btn-primary:active {
+    background-color: var(--color-primary-dark);
+}
+
+/* Increase the visibility of the create action's plus symbol. */
+.page-heading .btn span {
+    font-size: var(--font-size-xl);
+    line-height: 1;
+}
+
+/* ==========================================================================
+   7. Dashboard Summary Cards
+   ========================================================================== */
+
+/* Display five equally sized summary cards on desktop screens. */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+/* Provide a consistent visual container for each statistic. */
+.summary-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 120px;
+    padding: var(--space-5);
+    padding-left: 5.25rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Display the statistic's descriptive label. */
+.summary-card dt {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+}
+
+/* Emphasize numeric values for quick visual scanning. */
+.summary-card dd {
+    color: var(--color-text);
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Position the decorative icon beside the statistic. */
+.summary-icon {
+    position: absolute;
+    top: 50%;
+    left: var(--space-4);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+}
+
+/* Maintain consistent sizing and line thickness across SVG icons. */
+.summary-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Distinguish ticket categories using consistent status colors. */
+.summary-total .summary-icon,
+.summary-open .summary-icon {
+    background-color: var(--color-open-background);
+    color: var(--color-open);
+}
+
+.summary-total .summary-icon svg {
+    transform: rotate(-20deg);
+}
+
+.summary-progress .summary-icon {
+    background-color: var(--color-progress-background);
+    color: var(--color-progress);
+}
+
+.summary-resolved .summary-icon {
+    background-color: var(--color-resolved-background);
+    color: var(--color-resolved);
+}
+
+.summary-closed .summary-icon {
+    background-color: var(--color-closed-background);
+    color: var(--color-closed);
+}
+
+/* ==========================================================================
+   8. Ticket Panel and Filter Controls
+   ========================================================================== */
+
+/* Group ticket records and filtering controls into a single panel. */
+.ticket-panel {
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Align the section heading with its filtering controls. */
+.ticket-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.ticket-toolbar h3 {
+    margin-bottom: 0;
+    font-size: var(--font-size-2xl);
+}
+
+/* Keep related filtering controls aligned and evenly spaced. */
+.ticket-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.ticket-filter label {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+/* Provide a consistent dropdown appearance and clickable area. */
+.ticket-filter select {
+    min-height: 44px;
+    min-width: 10rem;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.ticket-filter select:hover {
+    border-color: var(--color-primary);
+}
+
+/* Keep the reset action visually secondary to the Apply button. */
+.reset-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.reset-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   9. Ticket Data Table
+   ========================================================================== */
+
+/* Keep wide tables within their parent container on smaller screens. */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Establish consistent table dimensions and typography. */
+.ticket-table {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+    font-size: var(--font-size-base);
+    text-align: left;
+}
+
+/* Maintain conistent spacing between ticket fields. */
+.ticket-table th,
+.ticket-table td {
+    padding: var(--space-4);
+    vertical-align: middle;
+}
+
+/* Distinguish column headings from ticket records. */
+.ticket-table thead {
+    background-color: var(--color-table-header);
+}
+
+.ticket-table th {
+    color: var(--color-text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Separate individual ticket records. */
+.ticket-table tbody tr {
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.15s ease;
+}
+
+/* Remove the final separator to avoid unnecessary visual borders. */
+.ticket-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Helo users follow a record across multiple columns. */
+.ticket-table tbody tr:hover,
+.ticket-table tbody tr:focus-within {
+    background-color: #f1f6fc;
+}
+
+/* Keep ticket identifiers compact. */
+.ticket-table th:first-child,
+.ticket-table td:first-child {
+    width: 8%;
+    white-space: nowrap;
+}
+
+/* Allow longer ticket titles to wrap naturally. */
+.ticket-table td:nth-child(2) {
+    overflow-wrap: anywhere;
+}
+
+/* Reserve sufficient space for priority and status indicators. */
+.ticket-table th:nth-child(3),
+.ticket-table th:nth-child(4) {
+    width: 16%;
+}
+
+.ticket-table td:nth-child(3),
+.ticket-table td:nth-child(4) {
+    white-space: nowrap;
+}
+
+/* Center the ticket action within its column. */
+.ticket-table th:last-child,
+.ticket-table td:last-child {
+    width: 10%;
+    text-align: center;
+}
+
+/* Emphasize navigation to individual ticket details. */
+.view-link {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.view-link:hover {
+    text-decoration: underline;
+}
+
+/* Provide feedback when there are no ticket records to display. */
+.empty-state {
+    padding: var(--space-10) var(--space-4);
+    color: var(--color-text-secondary);
+    text-align: center;
+    background-color: var(--color-background);
+    border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   10. Priority and Status Badges
+   ========================================================================== */
+
+/* Establish a consistent appearance for all ticket indicators. */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-sixe-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Ticket priority indicators. */
+.priority-low {
+    background-color: var(--color-priority-low-background);
+    color: var(--color-priority-low);
+}
+
+.priority-medium {
+    background-color: var(--color-priority-medium-background);
+    color: var(--color-priority-medium);
+}
+
+.priority-high {
+    background-color: var(--color-priority-high-background);
+    color: var(--color-priority-high);
+}
+
+.priority-critical {
+    background-color: var(--color-priority-critical-background);
+    color: var(--color-priority-critical);
+}
+
+/* Ticket lifecycle status indicators. */
+.status-open {
+    background-color: var(--color-open-background);
+    color: var(--color-open);
+}
+
+.status-in-progress {
+    background-color: var(--color-progress-background);
+    color: var(--color-progress);
+}
+
+.status-resolved {
+    background-color: var(--color-resolved-background);
+    color: var(--color-resolved);
+}
+
+.status-closed {
+    background-color: var(--color-closed-background);
+    color: var(--color-closed);
+}
+
+/* ==========================================================================
+   Responsive Layout
+   ========================================================================== */
+
+/* Arrange summary cards into fewer columns on smaller desktops. */
+@media (max-width: 68rem) {
+    .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Adopt district branding for smaller screens. */
+@media (max-width: 48rem) {
+    .container {
+        padding-inline: var(--space-4);
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+
+    .district-brand {
+        gap: var(--space-3);
+    }
+
+    .district-brand h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    .district-logo {
+        width: 2rem;
+        height: 2.5rem;
+    }
+
+    .service-name {
+        font-size: var(--font-size-base);
+    }
+
+    .main-content {
+        padding-top: var(--space-6);
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-card {
+        min-height: 104px;
+    }
+
+    /* Stack the ticket heading and filters on smaller screens. */
+    .ticket-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ticket-panel {
+        padding: var(--space-4);
+    }
+
+    .ticket-filter {
+        width: 100%;
+    }
+    .ticket-table th,
+    .ticket-table td {
+        padding: var(--space-3);
+    }
+}
+
+/* Stack dashboard controls and cards on narrow mobile screens. */
+@media (max-width: 32rem) {
+    .page-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        min-height: 96px;
+    }
+
+    /* Allow filter controls to use the available mobile width. */
+    .ticket-filter label {
+        width: 100%;
+    }
+
+    .ticket-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ticket-filter .btn {
+        flex: 1;
+    }
+
+    .ticket-table {
+        font-size: var(--font-sixe-sm);
+    }
+}

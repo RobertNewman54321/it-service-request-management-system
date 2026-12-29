@@ -6,38 +6,74 @@
 
         <!-- Allow each page to define its own browser tab title. -->
         <title>{% block title %} {% endblock %} | IT Service Desk</title>
+
+        <!-- Load the shared application stylesheet. -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     </head>
+
     <body>
 
-        <!-- Shared application header -->
-         <header>
-            <h1>Pinewood Parish School District</h1>
-            <p>IT Service Desk</p>
+        <!-- Shared school district branding. -->
+        <header class="site-header">
+            <div class="container header-content">
+
+                <div class="district-brand">
+
+                    <!-- Decorative pine tree representing Pinewood Parish. -->
+                    <svg class="distric-logo"
+                        viewBox="0 0 48 56"
+                        width="40"
+                        height="48"
+                        fill="currentColor"
+                        aria-hidden="true">
+                        <path d="M24 0 L9 19 H16 L5 34 H13
+                                 L0 48 H20 V56 H28 V48 H48
+                                 L35 34 H43 L32 19 H39 Z"/>
+                    </svg>
+
+                    
+                    <h1>Pinewood Parish School District</h1>
+
+                </div>
+
+                
+                <p class="service-name">IT Service Desk</p>
+            
+            </div>
+        </header>
+
+        <!-- Primary application content. -->
+        <main class="container main-content">
 
             <!-- Provide dashboard navigation when viewing other pages. -->
             {% if request.endpoint != "dashboard" %}
-                <nav>
-                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <nav class="page-navigation" aria-label="Page navigation">
+                    <a href="{{ url_for('dashboard') }}">
+                        &larr; Back to Dashboard
+                    </a>
                 </nav>
             {% endif %}
-         </header>
 
-         <main>
             <!-- Display notification messages across all pages. -->
              {% for message in get_flashed_messages() %}
-                <p role="status">{{ message }}</p>
+                <p class="flash-message" role="status">
+                    {{ message }}
+                </p>
             {% endfor %}
 
             <!-- Individual page content will be inserted here. -->
              {% block content %}
              {% endblock %}
-         </main>
 
-         <!-- Shared application footer. -->
+        </main>
 
-         <footer>
-            <p>Pinewood Parish School District &copy; 2026</p>
-         </footer>
+        <!-- Shared application footer. -->
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>Pinewood Parish School District &copy; 2026</p>
+            </div>
+        </footer>
 
     </body>
 </html>
