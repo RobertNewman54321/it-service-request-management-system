@@ -4,8 +4,7 @@
 
 {# Return to the current ticket instead of the dashbboard. #}
 {% block page_navigation %}
-    <a href="{{ url_for('ticket_details' , ticket_id=ticket['id']) }}"
-       class="back-link">
+    <a href="{{ url_for('ticket_details' , ticket_id=ticket['id']) }}">
         <span aria-hidden="true">&larr;</span>
         Back to Ticket Details 
     </a>
@@ -20,7 +19,7 @@
     <!-- Update an existing support ticket. -->
     <form method="POST" 
           class="ticket-form"
-          {% if error %}aria-describeby="form-error"{% endif %}>
+          {% if error %}aria-describedby="form-error"{% endif %}>
 
         <p class="form-instructions">
             Fields marked with 
