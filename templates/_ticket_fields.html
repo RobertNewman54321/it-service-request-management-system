@@ -1,0 +1,110 @@
+{# Shared ticket fields used by the creation and editing forms. #}
+
+<!-- Ticket title occupies the full width of the form. -->
+<div class="form-field form-field-full">
+    <label for="title">
+        Ticket Title
+        <span class="required-indicator" aria-hidden="true">*</span>
+    </label>
+
+    <input type="text" 
+           id="title" 
+           name="title"
+           value="{{ values.get('title', '') }}" 
+           required>
+</div>
+
+<!-- Identify the employee requesting technical assistance. -->
+<div class="form-field">
+    <label for="requester_name">
+        Requester Name
+        <span class="required-indicator" aria-hidden="true">*</span>
+    </label>
+
+    <input type="text" 
+           id="requester_name" 
+           name="requester_name"
+           value="{{ values.get('requester_name', '') }}" 
+           required>
+</div>
+
+<!-- Identify the school associated with the request. -->
+<div class="form-field">
+    <label for="school">
+        School
+        <span class="required-indicator" aria-hidden="true">*</span>
+    </label>
+
+    <input type="text" 
+           id="school" 
+           name="school"
+           value="{{ values.get('school', '') }}" 
+           required>
+</div>
+
+<div class="form-field">
+    <label for="room_number">
+        Room Number
+        <span class="required-indicator" aria-hidden="true">*</span>
+    </label>
+
+    <input type="text" 
+           id="room_number" 
+           name="room_number"
+           value="{{ values.get('room_number', '') }}" 
+           required>
+</div>
+
+<!-- Generate priority options using the permitted values from Flask. -->
+<div class="form-field">
+    <label for="priority">
+        Priority
+        <span class="required-indicator" aria-hidden="true">*</span>
+    </label>
+
+    <select id="priority" name="priority" required>
+
+        <option value="">Select Priority</option>
+
+        {% for priority in priorities %}
+            <option value="{{ priority }}"
+                {% if values.get('priority') == priority %}selected{% endif %}>
+                {{ priority }}
+            </option>
+        {% endfor %}
+
+    </select>
+</div>
+
+<!-- Only existing tickets can have their status changed. -->
+{% if statuses is defined %}
+    <div class="form-field form-field-full">
+        <label for="status">
+            Status
+            <span class="required-indicator" aria-hidden="true">*</span>
+        </label>
+
+        <select id="status" name="status" required>
+            {% for status in statuses %}
+                <option value="{{ status }}"
+                    {% if values.get('status') == status %}selected{% endif %}>
+                    {{ status }}
+                </option>
+            {% endfor %}
+                
+        </select>
+    </div>
+{% endif %}
+
+<!-- Provide a sufficient space for a detailed issue description. -->
+<div class="form-field form-field-full">
+    <label for="description">
+        Description
+        <span class="required-indicator" aria-hidden="true">*</span>
+    </label>
+
+    <textarea id="description" 
+              name="description"
+              rows="6" 
+              required>{{ values.get('description', '') }}</textarea>
+</div>

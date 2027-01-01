@@ -328,6 +328,23 @@ a:hover {
     background-color: var(--color-primary-dark);
 }
 
+/* Secondary actions such as cancelling a form. */
+.btn-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-button);
+    border-color: var(--color-button);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-background);
+    color: var(--color-button-hover);
+    border-color: var(--color-button-hover);
+}
+
+.btn-secondary:active {
+    background-color: var(--color-table-header);
+}
+
 /* Increase the visibility of the create action's plus symbol. */
 .page-heading .btn span {
     font-size: var(--font-size-xl);
@@ -664,6 +681,124 @@ a:hover {
 }
 
 /* ==========================================================================
+   11. Ticket Forms
+   ========================================================================== */
+
+/* Display ticket forms using the dashboard panel appearance. */
+.ticket-form {
+    padding: var(--space-8);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Explain the required field indicators. */
+.form-instructions {
+    margin-bottom: var(--space-6);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Distinguish required fields visually. */
+.required-indicator {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+/* Display server-side validation feedback. */
+.form-error {
+    margin-bottom: var(--space-6);
+    padding: var(--space-4);
+    background-color: var(--color-error-background);
+    color: var(--color-error);
+    border-left: 4px solid var(--color-error);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+/* Arrange related ticket fields into equal columns. */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+}
+
+/* Position each label above its associated form control. */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+/* Allow longer fields to occupy the entire grid width. */
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+/* Establish a consistent visual hierarchy for field labels. */
+.form-field label {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* Standardize the appearance of ticket form controls. */
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    transition: border-color 0.15s ease;
+}
+
+/* Provide visual feedback when interacting with a field. */
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+    border-color: var(--color-button);
+}
+
+/* Reinforce the existing global keyboard focus indicator. */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--color-focus);
+}
+
+/* Indicate that dropdown controls are interactive. */
+.form-field select {
+    cursor: pointer;
+}
+
+/* Allow descriptions to expand without disrupting the grid. */
+.form-field textarea {
+    min-height: 10rem;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Separate form actions from the editable ticket information. */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+}
+
+
+
+/* ==========================================================================
    Responsive Layout
    ========================================================================== */
 
@@ -732,6 +867,17 @@ a:hover {
     .ticket-table td {
         padding: var(--space-3);
     }
+
+    /* Reduce form padding on smaller screens. */
+    .ticket-form {
+        padding: var(--space-5);
+    }
+
+    /* Stack ticket fields vertically on smaller screens. */
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+    }
 }
 
 /* Stack dashboard controls and cards on narrow mobile screens. */
@@ -765,5 +911,15 @@ a:hover {
 
     .ticket-table {
         font-size: var(--font-size-sm);
+    }
+
+    /* Use the available screen width for ticket forms. */
+    .ticket-form {
+        padding: var(--space-4);
+    }
+
+    /* Distribute available space between form actions. */
+    .form-actions .btn {
+        flex: 1;
     }
 }

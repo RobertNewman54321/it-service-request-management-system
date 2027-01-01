@@ -82,9 +82,14 @@ def create_ticket():
             flash("Support ticket created successfully.")
             return redirect(url_for("dashboard"))
 
+    # Start with an empty form or preserve submitted values
+    # when server-side validation fails.
+    values = request.form if request.method == "POST" else {}
+    
     # Display the form or redisplay it after validation fails.
     return render_template(
         "create_ticket.html",
+        values=values,
         error=error,
         priorities=PRIORITIES,
     )
@@ -140,10 +145,10 @@ def edit_ticket(ticket_id):
             return redirect(
                 url_for("ticket_details", ticket_id=ticket_id)
             )
-
-    # Preserve submitted values if validation fails.
-    # Otherwise, populate the form using the existing database record.
-    values = request.form if request.method == "POST" else ticket
+    # Preserve submitted values after validation errors.
+    # Convert the database row to a dictionary for consistent
+    # field access in the shared ticket form.
+    values = request.form if request.method == "POST" else dict(ticket)
 
     return render_template(
         "edit_ticket.html",

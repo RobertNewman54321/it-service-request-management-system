@@ -2,91 +2,55 @@
 
 {% block title %}Edit Ticket #{{ ticket["id"] }}{% endblock %}
 
+{# Return to the current ticket instead of the dashbboard. #}
+{% block page_navigation %}
+    <a href="{{ url_for('ticket_details' , ticket_id=ticket['id']) }}"
+       class="back-link">
+        <span aria-hidden="true">&larr;</span>
+        Back to Ticket Details 
+    </a>
+{% endblock %}
+
 {% block content %}
 
-    <h2>Edit Ticket #{{ ticket["id"] }}</h2>
+    <div class="page-heading">
+        <h2>Edit Ticket #{{ ticket["id"] }}</h2>
+    </div>
 
-    <!-- Display server-side validation errors. -->
-    {% if error %}
-        <p role="alert">{{ error }}</p>
-    {% endif %}
+    <!-- Update an existing support ticket. -->
+    <form method="POST" 
+          class="ticket-form"
+          {% if error %}aria-describeby="form-error"{% endif %}>
 
-    <!-- Submit changes to the current ticket editing route. -->
-    <form method="POST">
+        <p class="form-instructions">
+            Fields marked with 
+            <span class="required-indicator">*</span>
+            are required.
+        </p>
 
-        <!-- Populate the existing ticket title. -->
-        <div>
-        <label for="title">Ticket Title</label>
-        <input type="text" id="title" name="title"
-            value="{{ values['title'] }}" required>
+        <!-- Provide accesssible server-side validation feedback. -->
+        {% if error %}
+            <p id="form-error" class="form-error" role="alert">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <!-- Reuse the shared ticket fields. -->
+        <div class="form-grid">
+            {% include "_ticket_fields.html" %}
         </div>
 
-        <!-- Requester information. -->
-        <div>
-        <label for="requester_name">Requester Name</label>
-        <input type="text" id="requester_name" name="requester_name"
-            value="{{ values['requester_name'] }}" required>
+        <!-- Cancel or save changes to the existing ticket. -->
+        <div class="form-actions">
+            <a href="{{ url_for('ticket_details', ticket_id=ticket['id']) }}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
         </div>
-
-        <!-- School location. -->
-        <div>
-            <label for="school">School</label>
-            <input type="text" id="school" name="school"
-                value="{{ values['school'] }}" required>
-        </div>
-
-        <!-- Room number supports alphanumeric locations. -->
-        <div>
-            <label for="room_number">Room Number</label>
-            <input type="text" id="room_number" name="room_number"
-                value="{{ values['room_number'] }}" required>
-        </div>
-
-        <!-- Automatically select the ticket's current priority. -->
-        <div>
-        <label for="priority">Priority</label>
-        <select id="priority" name="priority" required>
-
-            {% for priority in priorities %}
-                <option value="{{ priority }}"
-                    {% if values['priority'] == priority %}
-                        selected
-                    {% endif %}>
-                    {{ priority }}
-                </option>
-            {% endfor%}
-
-        </select>
-        </div>
-
-        <!-- Automatically select the ticket's current status. -->
-        <div>
-        <label for="status">Status</label>
-        <select id="status" name="status" required>
-
-                {% for status in statuses %}
-                    <option value="{{ status }}"
-                        {% if values['status'] == status %}
-                            selected
-                        {% endif %}>
-                        {{ status }}
-                    </option>
-                {% endfor %}
-
-        </select>
-        </div>
-
-        <!-- Populate the existing issue description. -->
-        <div>
-            <label for="description">Description</label>
-            <textarea id="description" name="description"
-                        rows="6" cols="50" required>{{ values['description'] }}</textarea>
-        </div>
-
-        <!-- Save changes or return without modifying the ticket. -->
-        <button type="submit">Save Changes</button>
-
-        <a href="{{ url_for('ticket_details', ticket_id=ticket['id']) }}">Cancel</a>
 
     </form>
 

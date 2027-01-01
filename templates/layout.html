@@ -45,12 +45,15 @@
         <!-- Primary application content. -->
         <main class="container main-content">
 
-            <!-- Provide dashboard navigation when viewing other pages. -->
+            <!-- Allow individual pages to customize their return destination.  -->
             {% if request.endpoint != "dashboard" %}
                 <nav class="page-navigation" aria-label="Page navigation">
-                    <a href="{{ url_for('dashboard') }}">
-                        &larr; Back to Dashboard
-                    </a>
+                    {% block page_navigation %}
+                        <a href="{{ url_for('dashboard') }}">
+                            <span aria-hidden="true">&larr;</span>
+                            Back to Dashboard
+                        </a>
+                    {% endblock %}
                 </nav>
             {% endif %}
 

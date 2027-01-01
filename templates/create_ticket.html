@@ -4,68 +4,45 @@
 
 {% block content %}
 
-    <h2>Create Support Ticket</h2>
+    <div class="page-heading">
+        <h2>Create Support Ticket</h2>
+    </div>
 
-    <!-- Display server-side validation errors. -->
-    {% if error %}
-        <p role="alert">{{ error }}</p>
-    {% endif %}
+    <!-- Collect information for a new support-->
+    <form method="POST" 
+          class="ticket-form"
+          {% if error %}aria-describeby="form-error"{% endif %}>
 
-    <!-- Submit ticket information to the current route. -->
-     <form method="POST">
+        <p class="form-instructions">
+            Fields marked with 
+            <span class="required-indicator">*</span>
+            are required.
+        </p>
 
-        <div>
-            <label for="title">Ticket Title</label>
-            <input type="text" id="title" name="title" value="{{ request.form.get('title', '') }}" 
-            required>
+        <!-- Provide accessible server-side validation feedback. -->
+         {% if error %}
+            <p  id="form-error" class="form-error" role="alert">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <!-- Reuse the shared ticket fields. -->
+        <div class="form-grid">
+            {% include "_ticket_fields.html" %}
         </div>
 
-        <div>
-            <label for="requester_name">Requester Name</label>
-            <input type="text" id="requester_name" name="requester_name" value="{{ request.form.get('requester_name', '') }}" 
-            required>
+        <!-- Cancel or submit the new ticket. -->
+        <div class="form-actions">
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-secondary">
+               Cancel
+            </a>
+        
+            <button type="submit" class="btn btn-primary">
+                Create Ticket
+            </button>
         </div>
 
-        <div>
-            <label for="school">School</label>
-            <input type="text" id="school" name="school" value="{{ request.form.get('school', '') }}"
-            required>
-        </div>
-
-        <div>
-            <label for="room_number">Room Number</label>
-            <input type="text" id="room_number" name="room_number" value="{{ request.form.get('room_number', '') }}"
-            required>
-        </div>
-
-        <!-- Generate priority options using values supplied by Flask. -->
-         <div>
-            <label for="priority">Priority</label>
-            <select id="priority" name="priority"
-            required>
-
-                <option value="">Select Priority</option>
-                
-                {% for priority in priorities %}
-                    <option value="{{ priority }}"
-                        {% if request.form.get('priority') == priority %}
-                            selected
-                        {% endif %}>
-                        {{ priority }}
-                    </option>
-                {% endfor %}
-            </select>
-         </div>
-
-         <div>
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="6" cols="50"
-            required>{{ request.form.get('description', '') }}</textarea>
-         </div>
-
-         <button type="submit">Create Ticket</button>
-         <a href="{{ url_for('dashboard') }}">Cancel</a>
-
-     </form>
+    </form>
 
 {% endblock %}
